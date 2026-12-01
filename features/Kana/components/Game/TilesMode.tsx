@@ -32,6 +32,7 @@ import {
   useTilesModeActionKey,
 } from '@/shared/ui-composite/Game/TilesModeShared';
 import TilesModeGrid from '@/shared/ui-composite/Game/TilesModeGrid';
+import KanaWordInsight from './KanaWordInsight';
 import useClassicSessionStore from '@/shared/store/useClassicSessionStore';
 import { useTilesModeKeyboardSelection } from '@/shared/hooks/game/useTilesModeKeyboardSelection';
 
@@ -539,6 +540,13 @@ const KanaTilesMode = ({
               {wordData.wordChars.join('')}
             </motion.p>
           </div>
+
+          <KanaWordInsight
+            kana={(isReverse ? wordData.answerChars : wordData.wordChars).join(
+              '',
+            )}
+            revealed={bottomBarState === 'correct' || bottomBarState === 'wrong'}
+          />
 
           <TilesModeGrid
             allTiles={wordData.allTiles}

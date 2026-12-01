@@ -54,7 +54,12 @@ function translate(text: string): string | null {
 
 function translateTextNode(node: Text) {
   const parent = node.parentElement;
-  if (!parent || SKIP_TAGS.has(parent.tagName) || parent.isContentEditable) {
+  if (
+    !parent ||
+    SKIP_TAGS.has(parent.tagName) ||
+    parent.isContentEditable ||
+    parent.closest('[translate="no"]')
+  ) {
     return;
   }
   const value = node.nodeValue;

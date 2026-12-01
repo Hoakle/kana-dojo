@@ -12,6 +12,7 @@ import Stars from '@/shared/ui-composite/Game/Stars';
 import { useCrazyModeTrigger } from '@/features/CrazyMode/hooks/useCrazyModeTrigger';
 import { getGlobalAdaptiveSelector } from '@/shared/utils/adaptiveSelection';
 import { GameBottomBar } from '@/shared/ui-composite/Game/GameBottomBar';
+import KanaWordInsight from './KanaWordInsight';
 import { isKanaInputAnswerCorrect } from '@/features/Kana/lib/isKanaInputAnswerCorrect';
 import { evaluateKanaAdaptivePositions } from '@/features/Kana/lib/evaluateKanaAdaptivePositions';
 import useClassicSessionStore from '@/shared/store/useClassicSessionStore';
@@ -425,6 +426,10 @@ const InputGame = ({ isHidden, isReverse = false }: InputGameProps) => {
           {correctChar}
         </motion.p>
       </div>
+      <KanaWordInsight
+        kana={isReverse ? targetChar : correctChar}
+        revealed={bottomBarState !== 'check'}
+      />
       <textarea
         ref={inputRef}
         value={inputValue}
