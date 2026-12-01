@@ -451,6 +451,11 @@ const VocabInputGame = ({
               showContinue && 'cursor-not-allowed opacity-60',
             )}
             autoFocus
+            // Mobile keyboards must not autocorrect romaji (e.g. "kasa").
+            autoComplete='off'
+            autoCorrect='off'
+            autoCapitalize='off'
+            spellCheck={false}
             onChange={e => {
               setInputValue(e.target.value);
               clearWrongFeedback();
